@@ -14,11 +14,11 @@ export function workPath(field: Collection, slug = "") {
 
 // Rank only eligible, published projects. New work follows the hand-picked sequence.
 const sequences: Orders = {
-  All: ["google-room-98", "lsd-running", "metropolis", "place-at-table", "google-gso-home-of-the-internet", "kilroy-oyster-point", "april-jean", "tinder-hq", "intuit-turbotax-retail", "openai", "club-gemini", "napa-retreat", "google-tokyo-partner-plex", "lightspark", "watt-plaza", "mama-rouge", "the-mark", "google-wsp"],
-  Experiential: ["google-room-98", "place-at-table", "club-gemini", "google-gso-home-of-the-internet", "intuit-turbotax-retail", "google-tokyo-partner-plex", "napa-retreat"],
-  Brand: ["lsd-running", "april-jean", "lightspark", "google-gso-home-of-the-internet", "tinder-hq", "google-room-98", "intuit-turbotax-retail"],
-  Spatial: ["metropolis", "kilroy-oyster-point", "lightspark", "tinder-hq", "google-room-98", "lsd-running", "google-gso-home-of-the-internet", "intuit-turbotax-retail", "openai", "google-tokyo-partner-plex", "watt-plaza", "mama-rouge", "the-mark", "google-wsp"],
-  Hospitality: ["club-gemini", "april-jean", "place-at-table", "napa-retreat", "kilroy-oyster-point", "metropolis", "openai", "google-tokyo-partner-plex", "mama-rouge"],
+  All: ["google-room-98", "lsd-running", "metropolis", "tell-me-more", "place-at-table", "google-gso-home-of-the-internet", "google-marketing-live-2023", "kilroy-oyster-point", "april-jean", "tinder-hq", "google-ai-talent-experience", "intuit-turbotax-retail", "openai", "club-gemini", "napa-retreat", "spruce-goose-leadership-pop-up", "google-tokyo-partner-plex", "lightspark", "watt-plaza", "mama-rouge", "the-mark", "google-wsp"],
+  Experiential: ["tell-me-more", "google-room-98", "google-marketing-live-2023", "google-ai-talent-experience", "place-at-table", "club-gemini", "google-gso-home-of-the-internet", "spruce-goose-leadership-pop-up", "intuit-turbotax-retail", "google-tokyo-partner-plex", "napa-retreat"],
+  Brand: ["lsd-running", "april-jean", "lightspark", "google-marketing-live-2023", "google-gso-home-of-the-internet", "tinder-hq", "google-room-98", "intuit-turbotax-retail"],
+  Spatial: ["metropolis", "kilroy-oyster-point", "lightspark", "tinder-hq", "google-room-98", "google-marketing-live-2023", "lsd-running", "google-gso-home-of-the-internet", "tell-me-more", "intuit-turbotax-retail", "openai", "google-tokyo-partner-plex", "watt-plaza", "google-ai-talent-experience", "mama-rouge", "spruce-goose-leadership-pop-up", "the-mark", "google-wsp"],
+  Hospitality: ["club-gemini", "april-jean", "place-at-table", "napa-retreat", "spruce-goose-leadership-pop-up", "kilroy-oyster-point", "metropolis", "openai", "google-tokyo-partner-plex", "mama-rouge"],
 };
 
 export function makeOrders(entries: { slug: string; fields: Field[] }[]): Orders {

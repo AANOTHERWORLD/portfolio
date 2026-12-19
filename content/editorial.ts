@@ -17,6 +17,65 @@ export interface Editorial {
 }
 const chapter = (title: string, paragraphs: string[], assets: string[]): Chapter => ({ title, paragraphs, assets });
 export const editorial: Record<string, Editorial> = {
+  "tell-me-more": {
+    thesis: "One guest writes the next guest’s prompt.",
+    opening: "“What is your happy place?”",
+    fields: ["Experiential", "Spatial"],
+    intro: "A visitor left that question for a stranger in a railway vault during Milan Design Week. I designed a simple exchange for Tell Me More. Take a handwritten question from the person before you and leave one for the person who comes next.",
+    chapters: [
+      chapter("Behind the curtain", [
+        "Inside a curtained booth, you could take a moment with someone else’s question. Then it was your turn. What would you ask someone you’d never meet?"
+      ], ["tell-me-more-02", "tell-me-more-03"]),
+      chapter("Above the lounge", [
+        "You carried the question you received into the lounge and clipped it overhead. As more people arrived, the ceiling filled with questions in different languages. From the seats below, two strangers could look up and find a place to start a conversation."
+      ], ["tell-me-more-04", "tell-me-more-05"]),
+    ],
+  },
+  "google-marketing-live-2023": {
+    thesis: "One circle, three ways to gather.",
+    opening: "One circle, three ways to gather.",
+    fields: ["Experiential", "Brand", "Spatial"],
+    intro: "At Google Bay View, guests moved from product demos to roundtable discussions and an outdoor concert. I led Rapt’s spatial design team as we gave a circle from Google’s event graphics a different job at each stop.",
+    chapters: [
+      chapter("Across the counter", [
+        "At the Demo Hub, a curve brought guests face to face with product experts. Outside, we turned the circle upright, gave it a number and raised it above the lawn so people could spot their roundtable from a distance."
+      ], ["google-marketing-live-2023-02", "google-marketing-live-2023-03"]),
+      chapter("Above the stage", [
+        "By sunset, everyone had come back together. The circle that had marked a place for a handful of people now hung over the performers as a ring of light."
+      ], ["google-marketing-live-2023-04", "google-marketing-live-2023-05"]),
+    ],
+  },
+  "google-ai-talent-experience": {
+    thesis: "Follow the green dinosaur.",
+    opening: "Find your people. Then switch teams.",
+    fields: ["Experiential", "Spatial"],
+    intro: "Google’s two-day program brought people together in cohorts, split them into hackathon teams and reunited them for a final presentation. At the Schoolhouse, I helped plan how guests would find their way each time the groups changed.",
+    chapters: [
+      chapter("Follow the green dinosaur", [
+        "Each cohort had a color and a character. If you were in Dino, you found a green dinosaur on the entry map, followed it down the hall and saw it again at your door."
+      ], ["google-ai-talent-experience-02", "google-ai-talent-experience-03"]),
+      chapter("You’re in the right place", [
+        "The sign at the door confirmed you’d arrived. Inside, a canopy of fabric and a circle of seats gave each group a place to practice together before everyone split up for the afternoon."
+      ], ["google-ai-talent-experience-04", "google-ai-talent-experience-05"]),
+      chapter("Back together", [
+        "Between breakouts, guests could stop by the Trading Post. On the second day, they came back together for a final round of Asks & Offers, a demo slam and a reception."
+      ], ["google-ai-talent-experience-06", "google-ai-talent-experience-07"]),
+    ],
+  },
+  "spruce-goose-leadership-pop-up": {
+    thesis: "A backstage lounge built from Google’s prop collection.",
+    opening: "What if we took guests backstage?",
+    fields: ["Experiential", "Spatial", "Hospitality"],
+    intro: "Google needed to host 40 to 60 leaders on short notice. We had an unfinished floor at Spruce Goose and a collection of furniture and props in storage. I proposed letting guests see what usually stays behind the scenes.",
+    chapters: [
+      chapter("Two sides of the stage", [
+        "Blue light washed across the stage, chairs and floor. On the other side, we left the lighting stands, cables and backs of the fixtures in view. Guests could see exactly how we made the scene."
+      ], ["spruce-goose-leadership-pop-up-02", "spruce-goose-leadership-pop-up-03"]),
+      chapter("From the prop room", [
+        "A stack of boxes spelled out a welcome. In the lounge, we filled shelves with mannequin heads in hats, wigs and sunglasses. Guests had something to talk about before they even sat down."
+      ], ["spruce-goose-leadership-pop-up-04", "spruce-goose-leadership-pop-up-05"]),
+    ],
+  },
   "metropolis": {
   "thesis": "A workplace for what comes next",
   "fields": [

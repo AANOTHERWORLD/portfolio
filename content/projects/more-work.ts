@@ -6,7 +6,10 @@ import type { Asset, AssetType, LensId, ProjectBundle } from "../types";
 
 type Img = { file: string; type: AssetType; caption: string; alt: string; lens: LensId; credit?: string };
 
-interface Spec {
+export interface Spec {
+  role?: string;
+  landingTile?: boolean;
+  collaborators?: string[];
   id: string;
   title: string;
   kind: string;
@@ -46,7 +49,7 @@ function roleFor(id: string) {
   return NEUTRAL_ROLE;
 }
 
-function build(spec: Spec): ProjectBundle {
+export function build(spec: Spec): ProjectBundle {
   const id = spec.id;
   const assets: Asset[] = spec.images.map((img, i) => ({
     id: `${id}-${String(i + 1).padStart(2, "0")}`,
@@ -68,17 +71,17 @@ function build(spec: Spec): ProjectBundle {
       tier: "core",
       caseStudy: "light",
       inPdf: false,
-      landingTile: true,
+      landingTile: spec.landingTile ?? true,
       thesis: spec.thesis,
       clientDisplayName: "",
       practice: spec.practice ?? "Rapt Studio",
       location: spec.location,
       years: spec.years,
       status: "completed",
-      role: roleFor(id),
+      role: spec.role ?? roleFor(id),
       scope: spec.scope,
       team: [],
-      collaborators: [],
+      collaborators: spec.collaborators ?? [],
       lenses: spec.lenses,
       portfolioRole: spec.kind,
       typeLabel: spec.typeLabel,

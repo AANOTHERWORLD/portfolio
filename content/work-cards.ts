@@ -3,6 +3,25 @@ import type { Collection } from "@/lib/collections";
 // These cover choices are local to Work. Homepage photography and tiles stay independent.
 type Cover = { image?: string; preview?: string; line?: string };
 export const covers: Record<string, Partial<Record<Collection, Cover>>> = {
+  "tell-me-more": {
+    All: { image: "tell-me-more-04", preview: "tell-me-more-03", line: "One guest writes the next guest’s prompt." },
+    Experiential: { image: "tell-me-more-01", preview: "tell-me-more-04" },
+    Spatial: { image: "tell-me-more-05", preview: "tell-me-more-02", line: "Handwritten questions fill a railway vault in Milan." },
+  },
+  "google-marketing-live-2023": {
+    All: { image: "google-marketing-live-2023-01", preview: "google-marketing-live-2023-05", line: "One circle, three ways to gather." },
+    Brand: { image: "google-marketing-live-2023-04", preview: "google-marketing-live-2023-01", line: "A circle moves from event graphics into the Demo Hub." },
+    Spatial: { image: "google-marketing-live-2023-05", preview: "google-marketing-live-2023-01", line: "From a curved counter to a ring of stage lights." },
+  },
+  "google-ai-talent-experience": {
+    All: { image: "google-ai-talent-experience-04", preview: "google-ai-talent-experience-01", line: "Follow the green dinosaur to your cohort." },
+    Spatial: { image: "google-ai-talent-experience-05", preview: "google-ai-talent-experience-04", line: "Fabric canopies mark out rooms for small groups." },
+  },
+  "spruce-goose-leadership-pop-up": {
+    All: { image: "spruce-goose-leadership-pop-up-02", preview: "spruce-goose-leadership-pop-up-01", line: "What if we took guests backstage?" },
+    Spatial: { preview: "spruce-goose-leadership-pop-up-03", line: "On one side, a blue stage. On the other, the lighting rig." },
+    Hospitality: { image: "spruce-goose-leadership-pop-up-01", preview: "spruce-goose-leadership-pop-up-05", line: "A lounge furnished from Google’s prop collection." },
+  },
   "google-room-98": {
     All: { image: "room98-photo-collaboration-table", preview: "room98-photo-presentation-audience", line: "A screen becomes a doorway into a workshop." },
     Experiential: { line: "The screen opens. The audience walks through." },

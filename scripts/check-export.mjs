@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 const root = path.resolve("out");
 const projectPages = fs.readdirSync(path.join(root, "work"), { withFileTypes: true })
   .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(root, "work", entry.name, "index.html"))).map((entry) => `work/${entry.name}/index.html`);
-assert.equal(projectPages.length, 18, "All 18 project routes must remain published");
+assert.equal(projectPages.length, 22, "All 22 project routes must remain published");
 const pages = ["index.html", "work/index.html", "about/index.html", "approach/index.html", "contact/index.html", "privacy/index.html", "terms/index.html", "404.html", ...projectPages];
 const decode = (s) => s.replaceAll("&amp;", "&");
 for (const page of pages) {
@@ -51,6 +51,18 @@ for (const page of projectPages) {
   const slug = page.split("/")[1];
   const html = fs.readFileSync(path.join(root, page), "utf8");
   assert(html.includes(`href="/work/#work-${slug}"`), `Missing link back to ${slug}`);
+}
+for (const [slug, count, proof] of [
+  ["tell-me-more", 5, "Leila Seppa"],
+  ["google-marketing-live-2023", 5, "Sunset Stage"],
+  ["google-ai-talent-experience", 7, "green dinosaur"],
+  ["spruce-goose-leadership-pop-up", 5, "backstage"],
+]) {
+  const html = fs.readFileSync(path.join(root, "work", slug, "index.html"), "utf8");
+  const story = html.split('<nav class="editorial-next"')[0];
+  assert(story.includes(proof), slug + ": missing project detail");
+  assert.equal((story.match(/<img\b/g) ?? []).length, count, slug + ": incomplete photo sequence");
+  assert(!home.includes('href="/work/' + slug + '/"'), slug + ": leave the landing selection intact");
 }
 const tokyo = fs.readFileSync(path.join(root, "work/openai/index.html"), "utf8");
 assert(tokyo.includes("Erick Lignel"), "Confirmed Tokyo photographer credit missing");

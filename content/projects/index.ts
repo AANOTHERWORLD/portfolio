@@ -9,6 +9,7 @@ import { kilroyOysterPoint } from "./kilroy-oyster-point";
 import { wattPlaza } from "./watt-plaza";
 import { googleTokyoPartnerPlex } from "./google-tokyo-partner-plex";
 import { googleWsp } from "./google-wsp";
+import { events } from "./events";
 import { moreWork } from "./more-work";
 import { metropolis } from "./metropolis";
 
@@ -29,4 +30,5 @@ export const projectBundles: ProjectBundle[] = [
   googleTokyoPartnerPlex,
   googleWsp,
   ...moreWork,
+  ...events,
 ];
