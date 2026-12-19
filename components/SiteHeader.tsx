@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { fields, workPath } from "@/lib/collections";
+import type { Field } from "@/content/editorial";
 import { portfolio } from "@/content/portfolio";
 
 // Fixed header with the wordmark and a full-screen menu, choreographed like the reference:
@@ -29,7 +31,7 @@ const NAV = [
 
 const CLOSE_MS = 900;
 
-export default function SiteHeader() {
+export default function SiteHeader({ counts }: { counts: Record<Field, number> }) {
   const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
   const [inverted, setInverted] = useState(false);
@@ -152,6 +154,15 @@ export default function SiteHeader() {
                     <span className="menu__line" aria-hidden="true" />
                   </span>
                 </Link>
+                {item.href === "/work/" && (
+                  <div className="menu-fields">
+                    {fields.map((field) => (
+                      <Link key={field} href={workPath(field)} onClick={() => setOpen(false)}>
+                        {field}<sup>{counts[field]}</sup>
+                      </Link>
+                    ))}
+                  </div>
+                )}
               </li>
             ))}
           </ol>

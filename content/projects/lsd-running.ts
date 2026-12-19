@@ -11,7 +11,6 @@ export const lsdRunning: ProjectBundle = {
     "location": "Echo Park, Los Angeles, California",
     "years": "2023 to 2024",
     "status": "completed",
-    "statusNote": "The supplied photographs and film document the built space.",
     "role": "Design Director, Rapt Studio",
     "scope": "An on-site workshop covering the store, brand identity, and online presence, then concept design through five schemes to a synthesized final design, and handoff to the fabricator, including expansion into the adjacent space.",
     "team": [

@@ -166,7 +166,48 @@ export default function ScrollStage({ children }: { children: ReactNode }) {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
+    // Keep the visual arrangement and mouse behavior. Keyboard users should
+    // reach each destination once, even when a tile starts beyond the clip.
+    const seen = new Set<string>();
+    const duplicates: HTMLAnchorElement[] = [];
+    for (const tile of tiles) {
+      const link = tile.querySelector("a");
+      if (!link) continue;
+      if (seen.has(link.href)) {
+        link.tabIndex = -1;
+        duplicates.push(link);
+      }
+      seen.add(link.href);
+    }
+    let keyboardTarget: HTMLElement | null = null;
+    const position = () => {
+      canvas.style.transform = `translate(-50%, -50%) translate3d(${currentX}px, ${currentY}px, 0)`;
+    };
+    const revealFocus = () => {
+      if (!keyboardTarget) return;
+      el.scrollTop = el.scrollLeft = 0;
+      const bounds = el.getBoundingClientRect();
+      const item = keyboardTarget.getBoundingClientRect();
+      targetX = currentX += bounds.left + bounds.width / 2 - item.left - item.width / 2;
+      targetY = currentY += bounds.top + Math.min(bounds.height, window.innerHeight) / 2 - item.top - item.height / 2;
+      position();
+    };
+    const onFocus = (event: FocusEvent) => {
+      const link = event.target;
+      if (!(link instanceof HTMLElement) || !link.matches(":focus-visible")) return;
+      keyboardTarget = link.closest<HTMLElement>("[data-tile]") ?? headline;
+      revealFocus();
+    };
+    const onBlur = () => {
+      if (!keyboardTarget) return;
+      keyboardTarget = null;
+      currentX = currentY = targetX = targetY = 0;
+      position();
+    };
+    el.addEventListener("focusin", onFocus);
+    el.addEventListener("focusout", onBlur);
     const onMove = (e: MouseEvent) => {
+      if (keyboardTarget) return;
       const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       targetX = -nx * window.innerWidth * MOUSE_STRENGTH;
@@ -175,7 +216,7 @@ export default function ScrollStage({ children }: { children: ReactNode }) {
     const tick = () => {
       currentX += (targetX - currentX) * EASE;
       currentY += (targetY - currentY) * EASE;
-      canvas.style.transform = `translate(-50%, -50%) translate3d(${currentX}px, ${currentY}px, 0)`;
+      position();
       raf = window.requestAnimationFrame(tick);
     };
     function pan() {
@@ -191,7 +232,8 @@ export default function ScrollStage({ children }: { children: ReactNode }) {
       if (started || disposed) return;
       started = true;
       run();
-      window.setTimeout(() => !disposed && run(), 180);
+      revealFocus();
+      window.setTimeout(() => { if (!disposed) { run(); revealFocus(); } }, 180);
       el.classList.remove("is-loading");
       el.classList.add("is-ready");
       debug.log("stage", "laid out", { tiles: tiles.length, reduced });
@@ -211,12 +253,15 @@ export default function ScrollStage({ children }: { children: ReactNode }) {
 
     const onResize = () => {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(() => started && run(), 150);
+      resizeTimer = window.setTimeout(() => { if (started) { run(); revealFocus(); } }, 150);
     };
     window.addEventListener("resize", onResize);
 
     return () => {
       disposed = true;
+      el.removeEventListener("focusin", onFocus);
+      el.removeEventListener("focusout", onBlur);
+      duplicates.forEach((link) => link.removeAttribute("tabindex"));
       window.cancelAnimationFrame(raf);
       window.clearTimeout(resizeTimer);
       window.removeEventListener("mousemove", onMove);

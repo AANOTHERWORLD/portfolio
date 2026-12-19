@@ -37,6 +37,21 @@ for (const page of ["index.html", "work/index.html"]) {
   assert(html.includes('href="/work/metropolis/"'), `${page}: Metropolis must be featured`);
 }
 assert(home.includes('href="#selected-work"'), "Homepage cue must target selected work");
+const work = fs.readFileSync(path.join(root, "work/index.html"), "utf8");
+assert(home.includes("One Vision. Multiple Scales."), "Homepage statement missing");
+const tiles = Array.from(work.matchAll(/id="work-([a-z0-9-]+)"/g), (match) => match[1]);
+assert.deepEqual(tiles.slice(0, 3), ["google-room-98", "lsd-running", "metropolis"], "Work opening order");
+assert.deepEqual(tiles.map((slug) => `work/${slug}/index.html`).sort(), [...projectPages].sort(), "Each public project must appear once");
+for (const field of ["experiential", "brand", "spatial", "hospitality"]) {
+  const link = `href="/work/?field=${field}"`;
+  assert(home.includes(link), `Missing menu shortcut for ${field}`);
+  assert(work.split(link).length >= 3, `Missing Work filter for ${field}`);
+}
+for (const page of projectPages) {
+  const slug = page.split("/")[1];
+  const html = fs.readFileSync(path.join(root, page), "utf8");
+  assert(html.includes(`href="/work/#work-${slug}"`), `Missing link back to ${slug}`);
+}
 const tokyo = fs.readFileSync(path.join(root, "work/openai/index.html"), "utf8");
 assert(tokyo.includes("Erick Lignel"), "Confirmed Tokyo photographer credit missing");
 for (const [slug, related] of [["club-gemini", "napa-retreat"], ["napa-retreat", "club-gemini"]]) {

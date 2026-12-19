@@ -8,7 +8,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import CursorTrail from "@/components/CursorTrail";
 import Motion from "@/components/Motion";
-import { portfolio, isDraftMode } from "@/lib/content";
+import { portfolio, isDraftMode, getCollections } from "@/lib/content";
 
 // One family, Inter, self-hosted from public/fonts and served at weight 500 nearly everywhere.
 const inter = localFont({
@@ -39,11 +39,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const draft = isDraftMode();
+  const collections = getCollections();
   return (
     <html lang="en" className={inter.variable} data-draft={draft || undefined}>
       <body>
         <AnalyticsConsent />
-        <SiteHeader />
+        <SiteHeader counts={{ Experiential: collections.Experiential.length, Brand: collections.Brand.length, Spatial: collections.Spatial.length, Hospitality: collections.Hospitality.length }} />
         {draft && (
           <p className="draft-banner" role="status" data-header-invert>
             Draft preview. Projects, assets, and claims awaiting permission or verification are shown with markers. Production builds exclude them.

@@ -1,3 +1,4 @@
+import { makeOrders } from "./collections";
 import { editorial } from "@/content/editorial";
 import { projectBundles as sourceBundles } from "@/content/projects";
 import { portfolio } from "@/content/portfolio";
@@ -84,6 +85,12 @@ export function getWorkGroups(): { selected: ProjectBundle[]; further: ProjectBu
   const selected = byIds(SELECTED_WORK_IDS);
   const further = getCoreProjects().filter((b) => !SELECTED_WORK_IDS.includes(b.project.id));
   return { selected, further };
+}
+
+export function getCollections() {
+  return makeOrders(getWorkOrder().map(({ project }) => ({
+    slug: project.slug, fields: editorial[project.id].fields,
+  })));
 }
 
 export function getWorkOrder(): ProjectBundle[] {
